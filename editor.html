@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>المحرر </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">eman_</div>
+      <div>
+        <div class="site-title">منصة تعليم الاردوينو </div>
+        <div class="site-tag">المحرر</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="btn">الرئيسية</a>
+      <a href="lessons.html" class="btn">الدروس</a>
+      <a href="editor.html" class="btn primary">المحرر</a>
+    </nav>
+  </header>
+
+  <main style="max-width:1200px;margin:18px auto;padding:18px">
+    <div class="card editor">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <h2 id="codeTitle" style="margin:0;color:var(--accent)">محرر الأكواد</h2>
+          <p id="codeInfo" style="margin:6px 0;color:var(--muted)">اكتب أو اختار درسًا لتعبئة الكود التلقائي.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div id="simLed" class="led" title="حالة LED"></div>
+          <div id="simTxt" style="color:var(--muted)">اضغطي تشغيل للمحاكاة</div>
+        </div>
+      </div>
+
+      <textarea id="codeEditor" class="code-area" placeholder="// ابدئي بكتابة كودك هنا..."></textarea>
+
+      <div class="controls">
+        <button id="runBtn" class="btn primary small">تشغيل المحاكاة</button>
+        <button id="copyBtn" class="btn small">نسخ الكود</button>
+        <button id="downloadBtn" class="btn small">تحميل .ino</button>
+        <a id="openLessonBtn" class="btn small" style="margin-right:auto;background:transparent;border:1px solid rgba(43,143,230,0.08);color:var(--accent)">فتح درس</a>
+      </div>
+
+      <div class="output" id="editorOutput">النتيجة ستظهر هنا بعد التشغيل — المحاكاة بصرية فقط.</div>
+    </div>
+  </main>
+
+  <script src="scripts.js"></script>
+  <script>
+    // open lesson button linking
+    document.getElementById('openLessonBtn').onclick = ()=>{
+      const params = new URLSearchParams(window.location.search);
+      const l = params.get('lesson') || 'led';
+      window.location.href = `lessons.html?lesson=${l}`;
+    };
+  </script>
+</body>
+</html>

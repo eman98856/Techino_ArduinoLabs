@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الدروس </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">eman_</div>
+      <div>
+       <div class="site-title">منصة تعليم الاردوينو </div>
+        <div class="site-tag">الدروس</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class="btn">الرئيسية</a>
+      <a href="lessons.html" class="btn primary">الدروس</a>
+      <a href="editor.html" class="btn">المحرر</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="card sidebar">
+      <div style="font-weight:700;color:var(--accent);margin-bottom:10px">قائمة الدروس</div>
+      <div class="search" style="margin-bottom:12px">
+        <input id="searchInput" placeholder="ابحث عن درس..." />
+        <button class="btn" onclick="document.getElementById('searchInput').value='';filterLessons('')">مسح</button>
+      </div>
+      <div id="lessonList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </aside>
+
+    <main class="card maincard">
+      <div id="lessonDetail">
+        <!-- يظهر هنا محتوى الدرس -->
+      </div>
+
+      
+      </div>
+    </main>
+
+    
+  </div>
+
+  <footer class="footer">© 2025 EMAN</footer>
+
+  <script src="scripts.js"></script>
+  <script>
+    // enable search filtering
+    const input = document.getElementById('searchInput');
+    input.addEventListener('input', ()=> filterLessons(input.value));
+    function filterLessons(q){
+      const list = document.getElementById('lessonList');
+      if(!list) return;
+      list.querySelectorAll('.lesson-card').forEach(card=>{
+        const text = card.innerText.toLowerCase();
+        const ok = text.includes(q.trim().toLowerCase());
+        card.style.display = ok ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

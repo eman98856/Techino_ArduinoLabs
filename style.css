@@ -1,0 +1,88 @@
+/* style.css — Techino (light & modern) */
+/* Using Cairo font (Google Fonts linked in HTML files) */
+:root{
+  --bg:#f6fbff;
+  --card:#ffffff;
+  --accent:#37a6ff;
+  --accent-2:#2b8fe6;
+  --muted:#6b7280;
+  --glass: rgba(255,255,255,0.7);
+  --radius:14px;
+  --shadow: 0 10px 30px rgba(15,30,60,0.08);
+  --glass-border: 1px solid rgba(55,166,255,0.12);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Roboto,Arial;direction:rtl;background:linear-gradient(180deg,var(--bg),#eaf6ff);}
+a{text-decoration:none;color:inherit}
+
+/* header */
+.header{
+  max-width:1200px;margin:18px auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 8px 24px rgba(43,143,230,0.18);
+}
+.site-title{font-weight:700;font-size:18px}
+.site-tag{color:var(--muted);font-size:13px}
+
+/* nav buttons */
+.nav { display:flex; gap:10px; align-items:center; }
+.btn{
+  padding:8px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600;background:transparent;color:var(--accent);transition:all .18s;
+}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 8px 20px rgba(43,143,230,0.14);
+}
+.btn.ghost{border:1px solid rgba(43,143,230,0.12);color:var(--accent);background:white}
+
+/* layout */
+.layout{max-width:1200px;margin:10px auto;padding:20px;display:grid;grid-template-columns:300px 1fr 300px;gap:18px}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:var(--glass-border);}
+
+/* sidebar lessons */
+.sidebar .search{display:flex;gap:8px;margin-bottom:12px}
+.sidebar input{flex:1;padding:10px;border-radius:10px;border:1px solid #e6f0ff;background:transparent;outline:none}
+.lesson-card{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;transition:transform .18s, box-shadow .18s;border:1px solid transparent}
+.lesson-card img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.lesson-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(15,30,60,0.06)}
+.lesson-card.active{background:linear-gradient(90deg,rgba(55,166,255,0.06),rgba(43,143,230,0.03));border-color:rgba(55,166,255,0.12)}
+
+/* main content */
+.hero{display:flex;gap:18px;align-items:center;margin-bottom:12px}
+.hero .info h1{margin:0;color:var(--accent);font-size:22px}
+.hero .info p{margin:8px 0;color:var(--muted)}
+.hero img{width:150px;height:110px;border-radius:12px;object-fit:cover;box-shadow:0 12px 30px rgba(15,30,60,0.06)}
+
+/* lesson detail */
+.lesson-title{color:var(--accent);font-weight:700;font-size:20px;margin-bottom:8px}
+.lesson-desc{color:var(--muted);margin-bottom:12px}
+.lesson-pre{background:#f4fbff;padding:12px;border-radius:10px;border:1px solid rgba(55,166,255,0.08);font-family:monospace;overflow:auto}
+
+/* editor area */
+.editor{display:flex;flex-direction:column;gap:10px}
+.code-area{width:100%;min-height:260px;padding:14px;border-radius:12px;border:1px solid #e8f6ff;background:linear-gradient(180deg,#fbfeff,#f3fbff);font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;color:#07203a;resize:vertical}
+.controls{display:flex;gap:10px;align-items:center}
+.small{padding:8px 10px;font-size:13px;border-radius:8px}
+.output{margin-top:10px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#f6fcff);border:1px solid rgba(43,143,230,0.06);display:flex;gap:12px;align-items:center;color:#05445e;font-weight:600}
+
+/* LED preview */
+.led{
+  width:34px;height:34px;border-radius:50%;background:#e6f5ff;display:flex;align-items:center;justify-content:center;transition:all .25s;border:1px solid rgba(55,166,255,0.12)
+}
+.led.on{background:radial-gradient(circle at 30% 30%, #fff8b8 0%, #ffe86b 25%, #ffcf2a 55%, #c66c00 100%);box-shadow:0 8px 30px rgba(255,170,0,0.12)}
+
+/* right panel */
+.right h3{color:var(--accent);margin-top:0}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#e8f9ff,#dff4ff);color:var(--accent);font-weight:700}
+
+/* footer */
+.footer{max-width:1200px;margin:20px auto;text-align:center;color:var(--muted);padding:20px}
+
+/* responsive */
+@media (max-width:1024px){
+  .layout{grid-template-columns:1fr;padding:12px}
+  .sidebar,.right{display:none}
+  .hero img{display:none}
+}
